@@ -1,0 +1,61 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase1/job_worker_preferences.schema.json",
+ "title": "job_worker_preferences",
+ "description": "Each job's top-x workers by skill overlap.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "count",
+  "records"
+ ],
+ "properties": {
+  "schema": {
+   "const": "gigos.job_worker_preferences/1"
+  },
+  "count": {
+   "type": "integer"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "pattern": "^J"
+     },
+     "rank": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "worker_id": {
+      "type": "string",
+      "pattern": "^W"
+     },
+     "skill_overlap": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+     },
+     "matched_skills": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "job_id",
+     "rank",
+     "worker_id",
+     "skill_overlap",
+     "matched_skills"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

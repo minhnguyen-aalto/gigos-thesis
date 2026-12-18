@@ -1,0 +1,2586 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase2/json_columns.schema.json",
+ "title": "JSON columns",
+ "description": "Structure of every JSON column in the gigos and gigos_private MySQL schemas (Phases 2 to 5). Keys are schema.table.column; [hirer]/[worker] mark role-specific shapes (seat_role column). Feature values are null when a hard filter rejected the candidate.",
+ "definitions": {
+  "gigos.jobs.required_skills": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.jobs.deliverables": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "accept": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "accept"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "gigos.workers.skills": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.job_worker_preferences.matched_skills": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.worker_job_preferences.matched_skills": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.elicitation_runs.settings_json": {
+   "$ref": "../phase1/settings.schema.json"
+  },
+  "gigos.elicitation_runs.sources_json": {
+   "type": "object",
+   "properties": {
+    "processed_dir": {
+     "type": "string"
+    },
+    "jobs_sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "workers_sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "processed_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "processed_dir",
+    "jobs_sha256",
+    "workers_sha256"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.hirer_vectors.weights": {
+   "type": "object",
+   "properties": {
+    "skill_match": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "skill_match",
+    "speed",
+    "cost"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.hirer_vectors.ranked_acceptable": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^W"
+   },
+   "uniqueItems": true
+  },
+  "gigos.hirer_vectors.profile": {
+   "type": "object",
+   "properties": {
+    "jobs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "job_id": {
+        "type": "string",
+        "pattern": "^J"
+       },
+       "required_skills": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "scope": {
+        "type": "object",
+        "properties": {
+         "deliverables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "accept": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "name",
+            "accept"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "revisions_included": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "unpaid_test": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "deliverables",
+         "revisions_included",
+         "unpaid_test"
+        ],
+        "additionalProperties": false
+       },
+       "timeline": {
+        "type": "object",
+        "properties": {
+         "review_days": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "due_days": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "review_days",
+         "due_days"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "job_id",
+       "required_skills"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    }
+   },
+   "required": [
+    "jobs"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.job_vectors.weights": {
+   "type": "object",
+   "properties": {
+    "skill_match": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "skill_match",
+    "speed",
+    "cost"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.job_vectors.ranked_acceptable": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^W"
+   },
+   "uniqueItems": true
+  },
+  "gigos.job_vectors.profile": {
+   "type": "object",
+   "properties": {
+    "hirer_id": {
+     "type": "string",
+     "pattern": "^C"
+    },
+    "job_id": {
+     "type": "string",
+     "pattern": "^J"
+    },
+    "required_skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "scope": {
+     "type": "object"
+    },
+    "timeline": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "hirer_id",
+    "job_id",
+    "required_skills"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.worker_vectors.weights": {
+   "type": "object",
+   "properties": {
+    "skill_match": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "workload": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "pay": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "skill_match",
+    "workload",
+    "pay"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.worker_vectors.ranked_acceptable": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[JC]"
+   },
+   "uniqueItems": true,
+   "description": "Job ids (ADR-0066); hirer ids in runs before ADR-0066"
+  },
+  "gigos.worker_vectors.profile": {
+   "type": "object",
+   "properties": {
+    "skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "skills"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.constraints_json[hirer]": {
+   "type": "object",
+   "properties": {
+    "jobs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^J"
+     }
+    }
+   },
+   "required": [
+    "jobs"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.constraints_json[worker]": {
+   "type": "object",
+   "properties": {
+    "skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "min_rate": {
+     "type": "number"
+    },
+    "capacity_hours": {
+     "type": "number"
+    },
+    "max_revisions": {
+     "type": "integer"
+    },
+    "accepts_unpaid_test": {
+     "type": "boolean"
+    },
+    "lead_days": {
+     "type": "integer"
+    },
+    "turnaround_days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "skills",
+    "min_rate",
+    "capacity_hours"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.belief_params[hirer]": {
+   "type": "object",
+   "properties": {
+    "skill_match": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "speed": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "cost": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    }
+   },
+   "required": [
+    "skill_match",
+    "speed",
+    "cost"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.belief_params[worker]": {
+   "type": "object",
+   "properties": {
+    "skill_match": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "workload": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "pay": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    }
+   },
+   "required": [
+    "skill_match",
+    "workload",
+    "pay"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.private_inputs[hirer]": {
+   "type": "object",
+   "properties": {
+    "jobs": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "max_rate": {
+        "type": "number"
+       },
+       "latest_days": {
+        "type": "integer"
+       },
+       "price_terms": {
+        "type": "object",
+        "properties": {
+         "ceiling_per_week_earlier": {
+          "type": "number"
+         },
+         "ceiling_per_revision": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "ceiling_per_week_earlier",
+         "ceiling_per_revision"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "max_rate",
+       "latest_days",
+       "price_terms"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "jobs"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.private_inputs[worker]": {
+   "type": "object",
+   "properties": {
+    "min_rate": {
+     "type": "number"
+    },
+    "capacity_hours": {
+     "type": "number"
+    },
+    "max_revisions": {
+     "type": "integer"
+    },
+    "accepts_unpaid_test": {
+     "type": "boolean"
+    },
+    "turnaround_days": {
+     "type": "integer"
+    },
+    "price_terms": {
+     "type": "object",
+     "properties": {
+      "floor_per_week_later": {
+       "type": "number"
+      },
+      "floor_per_milestone": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "floor_per_week_later",
+      "floor_per_milestone"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "min_rate",
+    "capacity_hours",
+    "max_revisions",
+    "accepts_unpaid_test",
+    "turnaround_days",
+    "price_terms"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.struct_importance": {
+   "type": "object",
+   "properties": {
+    "time": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "revisions": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "milestones": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "time",
+    "revisions",
+    "milestones"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.synthetic_truth[hirer]": {
+   "type": "object",
+   "properties": {
+    "theta": {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "speed": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "cost": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "skill_match",
+      "speed",
+      "cost"
+     ],
+     "additionalProperties": false
+    },
+    "struct_theta": {
+     "type": "object",
+     "properties": {
+      "time": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "revisions": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "milestones": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "time",
+      "revisions",
+      "milestones"
+     ],
+     "additionalProperties": false
+    },
+    "jobs": {
+     "description": "ADR-0039: the hidden per-job limits the scripted persona answers from (evaluation only)",
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "max_rate": {
+        "type": "number"
+       },
+       "latest_days": {
+        "type": "integer"
+       },
+       "price_terms": {
+        "type": "object",
+        "properties": {
+         "ceiling_per_week_earlier": {
+          "type": "number"
+         },
+         "ceiling_per_revision": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "ceiling_per_week_earlier",
+         "ceiling_per_revision"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "max_rate",
+       "latest_days",
+       "price_terms"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "theta",
+    "struct_theta"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.seat_private.synthetic_truth[worker]": {
+   "type": "object",
+   "properties": {
+    "theta": {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "workload": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "pay": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "skill_match",
+      "workload",
+      "pay"
+     ],
+     "additionalProperties": false
+    },
+    "struct_theta": {
+     "type": "object",
+     "properties": {
+      "time": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "revisions": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "milestones": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "time",
+      "revisions",
+      "milestones"
+     ],
+     "additionalProperties": false
+    },
+    "delivery_risk": {
+     "type": "number"
+    },
+    "private": {
+     "description": "ADR-0039: the hidden limits the scripted persona answers from (evaluation only)",
+     "type": "object",
+     "properties": {
+      "min_rate": {
+       "type": "number"
+      },
+      "capacity_hours": {
+       "type": "number"
+      },
+      "max_revisions": {
+       "type": "integer"
+      },
+      "accepts_unpaid_test": {
+       "type": "boolean"
+      },
+      "turnaround_days": {
+       "type": "integer"
+      },
+      "price_terms": {
+       "type": "object",
+       "properties": {
+        "floor_per_week_later": {
+         "type": "number"
+        },
+        "floor_per_milestone": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "floor_per_week_later",
+        "floor_per_milestone"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "min_rate",
+      "capacity_hours",
+      "max_revisions",
+      "accepts_unpaid_test",
+      "turnaround_days",
+      "price_terms"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "theta",
+    "struct_theta",
+    "delivery_risk"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.hirer_job_private.price_terms": {
+   "type": "object",
+   "properties": {
+    "ceiling_per_week_earlier": {
+     "type": "number"
+    },
+    "ceiling_per_revision": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "ceiling_per_week_earlier",
+    "ceiling_per_revision"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.hirer_job_private.constraints_json": {
+   "type": "object",
+   "properties": {
+    "required_skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "deadline_days": {
+     "type": "integer"
+    },
+    "max_rate": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "required_skills",
+    "deadline_days",
+    "max_rate"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.candidate_scores.feature_values[hirer]": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number",
+       "minimum": 0
+      },
+      "speed": {
+       "type": "number",
+       "minimum": 0
+      },
+      "cost": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "skill_match",
+      "speed",
+      "cost"
+     ],
+     "additionalProperties": false
+    }
+   ],
+   "description": "Each feature in [0, 1]; in a returning round (ADR-0059) multiplied by the worker's reliability factor, so up to that factor"
+  },
+  "gigos_private.candidate_scores.feature_values[worker]": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "workload": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "pay": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "skill_match",
+      "workload",
+      "pay"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos_private.seat_private.ref_values[hirer]": {
+   "type": "null"
+  },
+  "gigos_private.seat_private.ref_values[worker]": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number"
+      },
+      "workload": {
+       "type": "number"
+      },
+      "pay": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "skill_match",
+      "workload",
+      "pay"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos_private.hirer_job_private.ref_values": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "skill_match": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "cost": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "skill_match",
+      "speed",
+      "cost"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.pipeline_runs.params": {
+   "description": "step matching: {proposer, engine} (+ availability_sha when jobs or workers are busy or pairs blocked, engage: false for a check run; ADR-0042); step options (ADR-0040): the matching run and the grid parameters; step pricing (ADR-0043): the options run, the engine settings and a digest of the pairs priced; step contracting (ADR-0050): the run time, the ledger and the decision mode; step delivery (ADR-0054): the run time, the ledger and whether simulated delivery ran",
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "proposer": {
+       "enum": [
+        "hirers",
+        "workers"
+       ]
+      },
+      "engine": {
+       "type": "string"
+      },
+      "availability_sha": {
+       "type": "string"
+      },
+      "engage": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "proposer",
+      "engine"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "matching_run_id": {
+       "type": "string"
+      },
+      "min_options": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "due_step": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 1
+      },
+      "review_window": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "stage_single": {
+       "type": "boolean"
+      },
+      "r1": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "matching_run_id",
+      "min_options",
+      "due_step",
+      "review_window",
+      "stage_single",
+      "r1"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "options_run_id": {
+       "type": "string"
+      },
+      "rule": {
+       "enum": [
+        "fisher-nash",
+        "fisher"
+       ]
+      },
+      "select": {
+       "enum": [
+        "ks",
+        "rank-sum"
+       ]
+      },
+      "supply": {
+       "type": "string"
+      },
+      "revision_hours_factor": {
+       "type": "number"
+      },
+      "negotiation_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "pairs_sha": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "options_run_id",
+      "rule",
+      "select",
+      "supply",
+      "revision_hours_factor",
+      "negotiation_days",
+      "pairs_sha"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "as_of": {
+       "type": "string"
+      },
+      "ledger": {
+       "enum": [
+        "simulated",
+        "anvil",
+        "public"
+       ]
+      },
+      "mode": {
+       "enum": [
+        "verify"
+       ]
+      },
+      "matching_run_id": {
+       "type": "string"
+      },
+      "match": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "all_rounds": {
+       "const": true
+      }
+     },
+     "required": [
+      "as_of",
+      "ledger",
+      "mode"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "as_of": {
+       "type": "string"
+      },
+      "ledger": {
+       "enum": [
+        "simulated",
+        "anvil",
+        "public"
+       ]
+      },
+      "simulate": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "as_of",
+      "ledger",
+      "simulate"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.pipeline_runs.summary": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object"
+    }
+   ]
+  },
+  "gigos.matching_evaluations.context": {
+   "type": "object",
+   "properties": {
+    "scenario": {
+     "type": "string"
+    },
+    "epoch_no": {
+     "type": "integer"
+    },
+    "elicitation_run_id": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "gigos.matching_evaluations.blocking_pairs": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "gigos.matching_evaluations.ir_violations": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "gigos_private.match_evaluation_truth.true_pairs": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "gigos_private.match_evaluation_truth.blocking_true": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "gigos.options.milestones": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "gigos_private.option_assessments.milestones": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "gigos.option_sets.zopa": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "review_days": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "windows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "review_days": {
+          "type": "integer"
+         },
+         "revisions": {
+          "type": "integer"
+         },
+         "due_days": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "required": [
+         "review_days",
+         "revisions",
+         "due_days"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "review_days",
+      "windows"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.pote_disclosures.fields": {
+   "description": "exactly the allow-listed fields of one side (ADR-0040)",
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "max_hours": {
+       "type": "number"
+      },
+      "lead_days": {
+       "type": "number"
+      },
+      "turnaround_days": {
+       "type": "number"
+      },
+      "max_revisions": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "max_hours",
+      "lead_days",
+      "turnaround_days",
+      "max_revisions"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "deliverables": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "hours_per_week": {
+       "type": "number"
+      },
+      "min_revisions": {
+       "type": "number"
+      },
+      "review_days": {
+       "type": "number"
+      },
+      "review_days_min": {
+       "type": "number"
+      },
+      "review_days_max": {
+       "type": "number"
+      },
+      "max_deadline_days": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "deliverables",
+      "hours_per_week",
+      "min_revisions",
+      "review_days",
+      "review_days_min",
+      "review_days_max",
+      "max_deadline_days"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.worker_status.match_ids": {
+   "description": "active pairs of the worker",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.pricing_markets.config": {
+   "description": "every Pricing Engine setting of the run",
+   "type": "object"
+  },
+  "gigos.pricing_markets.problems": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.pricing_markets.fisher_prices": {
+   "description": "worker id -> Fisher price EUR/h",
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "gigos.pricing_markets.bargaining_power": {
+   "description": "worker id -> beta",
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "gigos.pricing_markets.pricing_doc": {
+   "description": "gigos.pricing/1: the public result of one pricing run (ADR-0043), the database twin of the file runner's pricing.json",
+   "type": "object",
+   "properties": {
+    "schema": {
+     "const": "gigos.pricing/1"
+    },
+    "pricing_run_id": {
+     "type": "string"
+    },
+    "options_run_id": {
+     "type": "string"
+    },
+    "as_of": {
+     "type": "string"
+    },
+    "model": {
+     "type": "string"
+    },
+    "config": {
+     "type": "object"
+    },
+    "equilibrium": {
+     "type": "object"
+    },
+    "pairs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "match_id": {
+        "type": "string"
+       },
+       "job_id": {
+        "type": "string"
+       },
+       "hirer_id": {
+        "type": "string"
+       },
+       "worker_id": {
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "priced",
+         "no_price_found"
+        ]
+       },
+       "selected": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "offer_order": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "quotes": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "quote_id": {
+           "type": "string"
+          },
+          "option_id": {
+           "type": "string"
+          },
+          "hours": {
+           "type": "number"
+          },
+          "rate": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "price": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "clears": {
+           "type": "boolean"
+          },
+          "offer_no": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "draft_sla_sha256": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "label": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "quote_id",
+          "option_id",
+          "hours",
+          "rate",
+          "price",
+          "clears"
+         ]
+        }
+       }
+      },
+      "required": [
+       "match_id",
+       "job_id",
+       "worker_id",
+       "status",
+       "quotes"
+      ]
+     }
+    },
+    "market": {
+     "type": "object",
+     "description": "the frozen market: job ids, worker ids, (job, worker) edges",
+     "properties": {
+      "jobs": {
+       "type": "array"
+      },
+      "workers": {
+       "type": "array"
+      },
+      "edges": {
+       "type": "array"
+      },
+      "worker_hours": {
+       "type": "object"
+      },
+      "job_terms": {
+       "type": "object"
+      }
+     }
+    }
+   },
+   "required": [
+    "schema",
+    "pricing_run_id",
+    "options_run_id",
+    "as_of",
+    "config",
+    "equilibrium",
+    "pairs"
+   ]
+  },
+  "gigos.priced_pairs.offer_order": {
+   "description": "option ids in offer order",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.price_quotes.reason": {
+   "description": "Why the option has this price: the rule, the formula with its numbers, assumptions (MOCKED) and sources; never the worker's minimum or the hirer's maximum",
+   "type": "object",
+   "properties": {
+    "rule": {
+     "type": "string"
+    },
+    "formula": {
+     "type": "string"
+    },
+    "inputs": {
+     "type": "object",
+     "description": "public numbers: fisher_price, reference_price, beta, hours_per_week, due_days, revisions, rework_factor, hours, rate, price"
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {},
+       "source": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "source"
+      ]
+     }
+    },
+    "posted_rate_source": {
+     "type": "string",
+     "description": "posted, or imputed (median ask of workers sharing a skill)"
+    },
+    "clears": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rule",
+    "formula",
+    "inputs",
+    "assumptions",
+    "clears"
+   ]
+  },
+  "gigos.price_quotes.draft_sla": {
+   "description": "gigos.draft_sla/1: the Draft SLA of one clearing option; the exact input of contracting_engine.build_sla (ADR-0043). Public terms only.",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "schema": {
+       "const": "gigos.draft_sla/1"
+      },
+      "match_id": {
+       "type": "string"
+      },
+      "pricing_run_id": {
+       "type": "string"
+      },
+      "quote_id": {
+       "type": "string"
+      },
+      "task_id": {
+       "type": "string",
+       "description": "the job"
+      },
+      "hirer_id": {
+       "type": "string"
+      },
+      "worker_id": {
+       "type": "string"
+      },
+      "option": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "milestones": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "revisions": {
+         "type": "integer"
+        },
+        "due_days": {
+         "type": "number"
+        },
+        "review_days": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "id",
+        "milestones",
+        "revisions",
+        "due_days",
+        "review_days"
+       ]
+      },
+      "rate_per_hour": {
+       "type": "number"
+      },
+      "hours": {
+       "type": "number"
+      },
+      "price": {
+       "type": "number"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "pricing_rule": {
+       "type": "string"
+      },
+      "contingency": {
+       "type": "object",
+       "properties": {
+        "late_penalty": {
+         "type": "object"
+        },
+        "early_bonus": {
+         "type": "object"
+        },
+        "revision_overage_fee": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "late_penalty",
+        "early_bonus",
+        "revision_overage_fee"
+       ]
+      },
+      "status": {
+       "const": "DRAFT_PENDING_BILATERAL_APPROVAL"
+      }
+     },
+     "required": [
+      "schema",
+      "match_id",
+      "pricing_run_id",
+      "quote_id",
+      "task_id",
+      "hirer_id",
+      "worker_id",
+      "option",
+      "rate_per_hour",
+      "hours",
+      "price",
+      "currency",
+      "pricing_rule",
+      "contingency",
+      "status"
+     ]
+    }
+   ]
+  },
+  "gigos.epoch_participants.excluded": {
+   "description": "counterparts removed for this run (ADR-0042)",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "why": {
+        "enum": [
+         "busy",
+         "no free job",
+         "blocked",
+         "not enough hours"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "why"
+      ]
+     }
+    }
+   ]
+  },
+  "gigos.capacity_ledger.active_match_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.market_events.payload": {
+   "type": "object",
+   "description": "{from, run} for a status change; {hours_per_week | posted_rate | capacity_hours | available} for a job or worker event"
+  },
+  "gigos.market_snapshots.problems": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.market_snapshots.fisher_prices": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "gigos.market_snapshots.bargaining_power": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "gigos.market_snapshots.market": {
+   "type": "object",
+   "properties": {
+    "jobs": {
+     "type": "array"
+    },
+    "workers": {
+     "type": "array"
+    },
+    "edges": {
+     "type": "array"
+    },
+    "worker_hours": {
+     "type": "object"
+    },
+    "job_terms": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "jobs",
+    "workers",
+    "edges"
+   ]
+  },
+  "gigos.matching_evaluations.cooldown_blocking_pairs": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    }
+   ]
+  },
+  "gigos.jobs.field_sources": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "field -> source: mocked, or the real field it came from (ADR-0047)"
+    }
+   ]
+  },
+  "gigos.workers.field_sources": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "field -> source: mocked, or the real field it came from (ADR-0047)"
+    }
+   ]
+  },
+  "gigos.contracts.sla": {
+   "description": "The platform-standard SLA gigos.sla/1 (ADR-0050)",
+   "type": "object",
+   "properties": {
+    "schema": {
+     "const": "gigos.sla/1"
+    },
+    "header": {
+     "type": "object",
+     "required": [
+      "task_id",
+      "hirer_id",
+      "worker_id",
+      "hirer_address",
+      "worker_address",
+      "created_at",
+      "start"
+     ]
+    },
+    "economic_terms": {
+     "type": "object",
+     "required": [
+      "currency",
+      "unit",
+      "pricing_rule",
+      "rate_per_hour",
+      "hours",
+      "price",
+      "hirer_deposit",
+      "worker_stake"
+     ]
+    },
+    "logistical_scope": {
+     "type": "object",
+     "required": [
+      "option_id",
+      "revisions_included",
+      "review_days",
+      "deadline",
+      "deliver_by",
+      "milestones"
+     ],
+     "properties": {
+      "milestones": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "required": [
+         "index",
+         "deliverables",
+         "amount",
+         "due"
+        ]
+       }
+      }
+     }
+    },
+    "contingency": {
+     "type": "object",
+     "required": [
+      "late_penalty_per_day",
+      "late_penalty_cap",
+      "early_bonus_per_day",
+      "early_bonus_cap",
+      "revision_overage_fee"
+     ]
+    }
+   },
+   "required": [
+    "schema",
+    "header",
+    "economic_terms",
+    "logistical_scope",
+    "contingency"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.contracts.typed_data": {
+   "description": "The EIP-712 payload both parties signed (trust_bridge.SLA_TYPES)",
+   "type": "object",
+   "properties": {
+    "types": {
+     "type": "object"
+    },
+    "primaryType": {
+     "const": "SLA"
+    },
+    "domain": {
+     "type": "object",
+     "required": [
+      "name",
+      "version",
+      "chainId",
+      "verifyingContract"
+     ]
+    },
+    "message": {
+     "type": "object",
+     "required": [
+      "docHash",
+      "taskId",
+      "hirer",
+      "worker",
+      "price",
+      "hirerDeposit",
+      "workerStake",
+      "milestoneAmounts",
+      "milestoneDeadlines",
+      "deadline",
+      "nonce"
+     ]
+    }
+   },
+   "required": [
+    "types",
+    "primaryType",
+    "domain",
+    "message"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.chain_transactions.args": {
+   "description": "Arguments of a ledger call: fund {address, cents}; commit {round_id, inputs, matching, pricing}; lock {typed, sig_hirer, sig_worker} (signatures as hex); post_bond {bond_id, payer, counterparty, cents}; refund_bond, forfeit_bond {bond_id}; apply_bond {bond_id, doc_hash} (ADR-0051); delivery calls (ADR-0054) {sla_id, index?, proof?, worker_bps?, panel?}: submit, request_revision, accept, dispute, attest, resolve, claim_timeout and panel approvals On a real chain (ADR-0064) also the scaffolding gas_topup {address, wei} and approve {address, spender}.",
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "cents": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "address",
+      "cents"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "round_id": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "inputs": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "matching": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "pricing": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      }
+     },
+     "required": [
+      "round_id",
+      "inputs",
+      "matching",
+      "pricing"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "typed": {
+       "type": "object"
+      },
+      "sig_hirer": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "sig_worker": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      }
+     },
+     "required": [
+      "typed",
+      "sig_hirer",
+      "sig_worker"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bond_id": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "payer": {
+       "type": "string"
+      },
+      "counterparty": {
+       "type": "string"
+      },
+      "cents": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "required": [
+      "bond_id",
+      "payer",
+      "counterparty",
+      "cents"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bond_id": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      }
+     },
+     "required": [
+      "bond_id"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bond_id": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "doc_hash": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      }
+     },
+     "required": [
+      "bond_id",
+      "doc_hash"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "sla_id": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "index": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "proof": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]+$"
+      },
+      "worker_bps": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10000
+      },
+      "panel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "sla_id"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.round_commitments.hashes": {
+   "type": "object",
+   "properties": {
+    "inputs": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "matching": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "pricing": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]+$"
+    }
+   },
+   "required": [
+    "inputs",
+    "matching",
+    "pricing"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.ledger_events.data": {
+   "description": "The event's fields other than its name, ref and position (ADR-0052)",
+   "type": "object"
+  },
+  "gigos_private.delivery_schedule.args": {
+   "description": "A simulated step's arguments, without the escrow id (ADR-0055)",
+   "type": "object",
+   "properties": {
+    "index": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "proof": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "worker_bps": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10000
+    }
+   },
+   "additionalProperties": false
+  },
+  "gigos.elicitation_runs.returning_round": {
+   "description": "ADR-0059: a returning round (MAPE-K Execute): the digest of the reliability factors and carried RVs, kappa, market rate, newcomer factor, counts; NULL for a first round",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "digest": {
+       "type": "string"
+      },
+      "kappa": {
+       "type": "number"
+      },
+      "market_rate": {
+       "type": "number"
+      },
+      "newcomer_factor": {
+       "type": "number"
+      },
+      "workers_with_record": {
+       "type": "integer"
+      },
+      "carried_limits": {
+       "type": "integer"
+      },
+      "signal_boost": {
+       "enum": [
+        "top",
+        "up_k",
+        null
+       ]
+      },
+      "signal_k": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "digest",
+      "kappa",
+      "market_rate",
+      "newcomer_factor",
+      "workers_with_record",
+      "carried_limits"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "gigos.mapek_gate_decisions.reasons": {
+   "description": "ADR-0060: why the gate rejected the proposal; empty when accepted",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gigos.mapek_gate_decisions.criteria": {
+   "description": "ADR-0060: both runs' realised share of the optimum, newcomers' share, failed share, contracts per round and top-10 % share, and the tolerances (newcomers' share; realised share)",
+   "type": "object",
+   "properties": {
+    "realised_share": {
+     "type": "object",
+     "properties": {
+      "current": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "proposed": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "current",
+      "proposed"
+     ],
+     "additionalProperties": false
+    },
+    "to_newcomers": {
+     "type": "object",
+     "properties": {
+      "current": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "proposed": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "current",
+      "proposed"
+     ],
+     "additionalProperties": false
+    },
+    "failed_share": {
+     "type": "object",
+     "properties": {
+      "current": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "proposed": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "current",
+      "proposed"
+     ],
+     "additionalProperties": false
+    },
+    "contracts_per_round": {
+     "type": "object",
+     "properties": {
+      "current": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "proposed": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "current",
+      "proposed"
+     ],
+     "additionalProperties": false
+    },
+    "top_10pct_share": {
+     "type": "object",
+     "properties": {
+      "current": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "proposed": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "current",
+      "proposed"
+     ],
+     "additionalProperties": false
+    },
+    "tolerance": {
+     "type": "number"
+    },
+    "realised_tolerance": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "realised_share",
+    "to_newcomers",
+    "tolerance"
+   ],
+   "additionalProperties": false
+  },
+  "gigos.mapek_gate_decisions.setup": {
+   "description": "ADR-0060: what the gate ran on, labelled SIMULATED: held-out markets (synthetic) or database copies (database)",
+   "type": "object",
+   "properties": {
+    "label": {
+     "const": "SIMULATED"
+    }
+   },
+   "required": [
+    "label"
+   ],
+   "additionalProperties": true
+  },
+  "gigos.chain_ledgers.deployment": {
+   "description": "ADR-0064: the deployment a chain ledger's twin is built for (from deployments/public-<chain id>.json); the RPC URL is never stored.",
+   "type": "object",
+   "properties": {
+    "escrow_contract": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "token": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "verifier": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "credential": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "commitments_contract": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bond_contract": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "gateway": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "oracle": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "arbiter": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "keeper": {
+     "type": "string",
+     "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "explorer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deployed_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "escrow_contract",
+    "token",
+    "gateway",
+    "oracle",
+    "arbiter",
+    "keeper"
+   ],
+   "additionalProperties": false
+  },
+  "gigos_private.elicitation_dialogue.ratings": {
+   "description": "ADR-0065: every rating the parser read from a free-text answer.",
+   "type": [
+    "array",
+    "null"
+   ],
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     }
+    ]
+   }
+  },
+  "gigos_private.price_assessments.explanation": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "PRIVATE breakdown of a rate (ADR-0043 amendment 2026-11-13)",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "worker_min": {
+     "type": "object",
+     "properties": {
+      "rv": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "per_week_later": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "weeks_later": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "time": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "per_milestone": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "extra_milestones": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "milestones": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "value": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      }
+     },
+     "required": [
+      "rv",
+      "value"
+     ]
+    },
+    "hirer_max": {
+     "type": "object",
+     "properties": {
+      "rv": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "per_week_earlier": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "weeks_earlier": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "time": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "per_revision": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "extra_rounds": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "revisions": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      },
+      "value": {
+       "type": [
+        "number",
+        "integer"
+       ]
+      }
+     },
+     "required": [
+      "rv",
+      "value"
+     ]
+    },
+    "beta": {
+     "type": "number"
+    },
+    "rate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "text",
+    "worker_min",
+    "hirer_max",
+    "beta",
+    "rate"
+   ]
+  }
+ }
+}

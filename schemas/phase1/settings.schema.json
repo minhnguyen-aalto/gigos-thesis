@@ -1,0 +1,248 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase1/settings.schema.json",
+ "title": "settings",
+ "description": "Platform rules and reference values carried to the next phases.",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "gigos.settings/1"
+  },
+  "skill_model": {
+   "enum": [
+    "exact",
+    "ontology"
+   ]
+  },
+  "scope_stage": {
+   "enum": [
+    "on",
+    "off"
+   ]
+  },
+  "timeline_stage": {
+   "enum": [
+    "on",
+    "off"
+   ]
+  },
+  "selection": {
+   "type": "string"
+  },
+  "seed": {
+   "type": "integer"
+  },
+  "usd_eur": {
+   "type": "number"
+  },
+  "fx_eur": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "worker_currency": {
+   "type": "string"
+  },
+  "rate_filter_eur": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "rate_band": {
+   "type": "number"
+  },
+  "median_posted_eur": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "select_hirer": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "select_worker": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "ref_skill_overlap_hirer": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "ref_skill_overlap_worker": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "ref_overlap_percentile": {
+   "type": "number"
+  },
+  "ref_asking_rate": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "ref_posted_rate": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "source_workers": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "encoding": {
+     "type": "string"
+    },
+    "physical_lines": {
+     "type": "integer"
+    },
+    "records": {
+     "type": "integer"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "records"
+   ],
+   "additionalProperties": false,
+   "description": "The raw file read. path/sha256/encoding/physical_lines/columns are present when read from a file (run, CLI); an in-memory call (transform_rows) records only the record count."
+  },
+  "source_jobs": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "encoding": {
+     "type": "string"
+    },
+    "physical_lines": {
+     "type": "integer"
+    },
+    "records": {
+     "type": "integer"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "records"
+   ],
+   "additionalProperties": false,
+   "description": "The raw file read. path/sha256/encoding/physical_lines/columns are present when read from a file (run, CLI); an in-memory call (transform_rows) records only the record count."
+  },
+  "group_unreviewed_clients": {
+   "type": "boolean",
+   "description": "false (ADR-0035): each posting of a client without reviews is its own hirer (absent in settings written before ADR-0035, when clients were grouped)"
+  },
+  "job_sources": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "freelancer",
+     "upwork"
+    ]
+   }
+  },
+  "source_upwork_jobs": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "upwork_rate_rule": {
+   "type": "string"
+  },
+  "worker_rate_aware": {
+   "type": "boolean",
+   "description": "ADR-0045: a worker's picks put jobs with a usable hourly rate first, then overlap, then closeness of the posted rate to the ask"
+  },
+  "dataset": {
+   "type": "string",
+   "description": "ADR-0069: the dataset this build is (legacy-mixed = the original Freelancer + Upwork 2022 build; upwork-2024 = the balanced Kaggle cohort)"
+  },
+  "posted_window": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "ADR-0069: [from, to] ISO dates applied to Upwork postings; [null, null] = no window"
+  },
+  "sample": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "ADR-0069: the balanced sample of eligible jobs (max_jobs, seed, eligible, kept, stratified_by); null = no cap"
+  },
+  "data_core_only": {
+   "description": "ADR-0069: whether only 2024 postings with a data skill in the title were kept, and how many were dropped (null when off or no 2024 postings)",
+   "type": "object",
+   "properties": {"on": {"type": "boolean"}, "dropped_postings": {"type": ["integer", "null"], "minimum": 0}},
+   "required": ["on", "dropped_postings"],
+   "additionalProperties": false
+  },
+  "market_balance": {
+   "type": "object",
+   "description": "ADR-0069 diagnostics before any interview: eligible jobs, workers, jobs per worker, skill-sharing, shared labels, median ask vs the job range, share of job picks whose ask is within the job's max"
+  }
+ },
+ "required": [
+  "schema",
+  "skill_model",
+  "scope_stage",
+  "timeline_stage",
+  "selection",
+  "seed",
+  "usd_eur",
+  "fx_eur",
+  "worker_currency",
+  "rate_filter_eur",
+  "rate_band",
+  "median_posted_eur",
+  "select_hirer",
+  "select_worker",
+  "ref_skill_overlap_hirer",
+  "ref_skill_overlap_worker",
+  "ref_overlap_percentile",
+  "ref_asking_rate",
+  "ref_posted_rate",
+  "source_workers",
+  "source_jobs"
+ ],
+ "additionalProperties": false
+}

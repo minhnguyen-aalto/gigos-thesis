@@ -1,0 +1,17 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase2/elicitation_log.schema.json",
+ "title": "elicitation_log",
+ "description": "How each seat was elicited. A human seat is never overwritten by a synthetic run.",
+ "type": "object",
+ "propertyNames": {
+  "pattern": "^[CW][0-9a-f]{10}$"
+ },
+ "additionalProperties": {
+  "enum": [
+   "synthetic-scripted",
+   "synthetic-llm",
+   "human"
+  ]
+ }
+}

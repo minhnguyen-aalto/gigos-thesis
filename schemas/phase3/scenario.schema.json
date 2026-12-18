@@ -1,0 +1,62 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Scenario market (ADR-0036)",
+ "description": "A hand-written or generated market loaded by `python3 -m matching_service scenario-load FILE [--run]`. Labels (H1, WA, ...) become mock ids C-<label>, W-<label>, J-<label>-k. Every epoch becomes complete mock data plus a signed elicitation run whose ranked lists are exactly the given preferences (data_source robot).",
+ "type": "object",
+ "required": ["scenario", "epochs"],
+ "additionalProperties": false,
+ "properties": {
+  "scenario": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$", "description": "scenario_id in gigos.scenarios"},
+  "description": {"type": "string"},
+  "epochs": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/epoch"}},
+  "expect": {"type": "array", "items": {"$ref": "#/definitions/expectation"}}
+ },
+ "definitions": {
+  "label": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+  "pair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/label"},
+           "description": "[hirer label, worker label]"},
+  "pairs": {"type": "array", "items": {"$ref": "#/definitions/pair"}},
+  "agent": {
+   "type": "object",
+   "required": ["capacity", "prefs"],
+   "properties": {
+    "capacity": {"type": "integer", "minimum": 1, "description": "hirer: number of jobs (one mock job each); worker: max_gigs"},
+    "prefs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/label"},
+              "description": "ranked acceptable counterparts, best first; kept exactly as the ranked list and the picks"},
+    "name": {"type": "string"},
+    "country": {"type": "string"},
+    "state": {"type": "string"},
+    "title": {"type": "string"},
+    "skills": {"type": "array", "items": {"type": "string"}},
+    "rate": {"type": "number", "exclusiveMinimum": 0, "description": "EUR per hour"}
+   },
+   "additionalProperties": false
+  },
+  "epoch": {
+   "type": "object",
+   "required": ["hirers", "workers"],
+   "additionalProperties": false,
+   "properties": {
+    "note": {"type": "string"},
+    "hirers": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/agent"}},
+    "workers": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/agent"}}
+   }
+  },
+  "expectation": {
+   "type": "object",
+   "required": ["epoch"],
+   "additionalProperties": false,
+   "properties": {
+    "epoch": {"type": "integer", "minimum": 1, "description": "1-based position in epochs"},
+    "matching": {"type": "object", "additionalProperties": false,
+                 "properties": {"hirers": {"$ref": "#/definitions/pairs"}, "workers": {"$ref": "#/definitions/pairs"}},
+                 "description": "expected stable matching when each side proposes"},
+    "unique_stable_matching": {"type": "boolean"},
+    "unstable_examples": {"type": "array", "items": {
+      "type": "object", "required": ["pairs", "blocking"], "additionalProperties": false,
+      "properties": {"pairs": {"$ref": "#/definitions/pairs"}, "blocking": {"$ref": "#/definitions/pairs"},
+                     "why": {"type": "string", "description": "free-text reason, for the reader"}}}}
+   }
+  }
+ }
+}

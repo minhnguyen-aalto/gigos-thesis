@@ -1,0 +1,57 @@
+%% GIG-OS data flow, iteration 15 (ADR-0027 outer loop); local language model (ADR-0065). Render: mmdc -i pipeline-data-flow.mmd -o pipeline-data-flow.png -w 1600 -b white
+flowchart LR
+    CA["<b>Consultant AIs</b><br/>hirer + worker, one per person<br/>secure enclave on the device<br/><i>L3.1 / L3.2</i>"]
+    ME["<b>Matching Engine</b><br/>Gale-Shapley +<br/>Stability Resolver<br/><i>L3.3</i>"]
+    OG["<b>Option Generator</b><br/>structural ZOPA →<br/>Pareto shortlist, KS<br/><i>L3.4</i>"]
+    PE["<b>Pricing Engine</b><br/>Fisher market → β →<br/>rate in the price ZOPA<br/><i>L3.5</i>"]
+    CE["<b>Contracting Engine</b><br/>canonical SLA, compiler,<br/>bilateral approval<br/><i>L3.6</i>"]
+    TB["<b>Trust Bridge</b><br/>hash · EIP-712 payload ·<br/>feasibility · gateway<br/><i>L3.6</i>"]
+    ESC["<b>Smart Contract Escrow</b><br/>NONE → LOCKED ⇄ EVALUATE<br/>→ RESOLVED / SLASHED<br/><i>L3.7</i>"]
+    SBT["<b>Soulbound credential</b><br/>ERC-5192, to the worker"]
+    EXT["<b>Oracle adapter · keeper</b><br/>attest(proof) · claimTimeout()"]
+    COM["<b>Round commitment</b><br/>GigosCommitments: salted hashes<br/>of lists, matching, pricing"]
+    AUD["<b>Audit</b><br/>re-derive the matching,<br/>rebuild the SLAs, compare"]
+    KG["<b>Knowledge graph</b><br/>skill claims: stated,<br/>evidenced, verified,<br/>delivery records"]
+    LLM["<b>Local language model</b><br/>Ollama on the device<br/>(evaluation: vLLM in one Triton job)<br/>language ⇄ ratings only, validated<br/><i>ADR-0002, 0003, 0065</i>"]
+    ML["<b>Outer MAPE-K loop</b> · adapt<br/>between rounds, off by default<br/>importances from picks (in each enclave)<br/>reliability from outcomes (central)<br/>η, κ change only through the gate"]
+
+    CA -- "public vectors:<br/>ranked lists, capacities" --> ME
+    ME -- "stable pairs<br/>(no prices)" --> OG
+    OG -- "≤ 3 un-priced<br/>options per pair" --> PE
+    PE -- "Draft SLA" --> CE
+    CE -- "canonical SLA,<br/>docHash, terms" --> TB
+    TB -- "lock(terms, sigH, sigW)" --> ESC
+    ESC -- "mint on RESOLVED" --> SBT
+    EXT --> ESC
+    TB -- "commit(round),<br/>before any lock" --> COM
+    COM -. "hashes" .-> AUD
+    ESC -. "docHashes, states" .-> AUD
+    ESC -- "outcomes,<br/>credentials" --> KG
+    CA -. "skills from<br/>described work" .-> KG
+    CA <-. "free-text answers ⇄<br/>parsed 1–5 ratings" .-> LLM
+
+    CA -. "limits, ranks" .-> OG
+    CA -. "price limits, price-for-terms,<br/>pick among cleared options" .-> PE
+    CE <-. "SLA to check ·<br/>accept + signature" .-> CA
+    ESC -. "payouts and refunds,<br/>same transaction" .-> CA
+
+    OG -. "empty ZOPA" .-> ME
+    PE -. "no_price" .-> ME
+    CE -. "refused to sign:<br/>next option, before the commitment" .-> PE
+
+    KG == "delivery records:<br/>on time, late, dispute split, slashed" ==> ML
+    CA == "own picks, own result<br/>(private, stay in the enclave)" ==> ML
+    ML == "next round: updated importances,<br/>advice on limits (private);<br/>reliability factor on listings" ==> CA
+
+    classDef neuro fill:#efe7fb,stroke:#7b5ea7,color:#222
+    classDef logic fill:#e8f1fb,stroke:#3d6fa8,color:#222
+    classDef bridge fill:#fdf1e2,stroke:#c07a21,color:#222
+    classDef chain fill:#e6f5ec,stroke:#2f8a55,color:#222
+    classDef ext fill:#f2f2f2,stroke:#777,color:#222
+    classDef adapt fill:#fff7cc,stroke:#b59a00,color:#222
+    class CA,LLM neuro
+    class ME,OG,PE,CE,KG logic
+    class TB bridge
+    class ESC,SBT,COM chain
+    class EXT,AUD ext
+    class ML adapt

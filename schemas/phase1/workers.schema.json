@@ -1,0 +1,135 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase1/workers.schema.json",
+ "title": "workers",
+ "description": "One record per freelancer profile; Upwork rates in USD and EUR.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "count",
+  "records"
+ ],
+ "properties": {
+  "schema": {
+   "const": "gigos.workers/1"
+  },
+  "count": {
+   "type": "integer"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "worker_id": {
+      "type": "string",
+      "pattern": "^W[0-9a-f]{10}$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "country": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "locality": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "skills_raw": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hourly_rate": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "currency": {
+      "type": "string"
+     },
+     "asking_rate_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "within_rate_band": {
+      "type": "boolean"
+     },
+     "job_success": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+     },
+     "total_jobs": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "total_hours": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "quality_flags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "worker_id",
+     "name",
+     "country",
+     "locality",
+     "title",
+     "description",
+     "skills_raw",
+     "skills",
+     "hourly_rate",
+     "currency",
+     "asking_rate_eur",
+     "within_rate_band",
+     "job_success",
+     "total_jobs",
+     "total_hours",
+     "quality_flags"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

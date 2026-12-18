@@ -1,0 +1,125 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase1/hirers.schema.json",
+ "title": "hirers",
+ "description": "One hirer per client fingerprint (Freelancer: country, state, rating, reviews; Upwork: country and client figures at posting, ADR-0037).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "count",
+  "records"
+ ],
+ "properties": {
+  "schema": {
+   "const": "gigos.hirers/1"
+  },
+  "count": {
+   "type": "integer"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "hirer_id": {
+      "type": "string",
+      "pattern": "^C[0-9a-f]{10}$"
+     },
+     "client_country": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "client_state": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "client_average_rating": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "client_review_count": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "fingerprint_reliable": {
+      "type": "boolean"
+     },
+     "job_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^J"
+      }
+     },
+     "job_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "platform": {
+      "enum": [
+       "freelancer",
+       "upwork"
+      ]
+     },
+     "client_jobs_posted": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Upwork: jobs posted by the client at posting time"
+     },
+     "client_hires": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "client_total_spent_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "client_avg_hourly_paid_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "client_member_since": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "hirer_id",
+     "client_country",
+     "client_state",
+     "client_average_rating",
+     "client_review_count",
+     "fingerprint_reliable",
+     "job_ids",
+     "job_count",
+     "platform",
+     "client_jobs_posted",
+     "client_hires",
+     "client_total_spent_eur",
+     "client_avg_hourly_paid_eur",
+     "client_member_since"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "gigos/phase1/jobs.schema.json",
+ "title": "jobs",
+ "description": "One record per job posting; prices in the original currency and in EUR.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "count",
+  "records"
+ ],
+ "properties": {
+  "schema": {
+   "const": "gigos.jobs/1"
+  },
+  "count": {
+   "type": "integer"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "pattern": "^J([0-9]+|U[0-9a-f]{10})$"
+     },
+     "project_id": {
+      "type": "string"
+     },
+     "hirer_id": {
+      "type": "string",
+      "pattern": "^C"
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title_raw": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tags_raw": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "required_skills": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rate_type": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "hourly",
+       "fixed",
+       null
+      ]
+     },
+     "currency": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "min_price": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_price": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "avg_price": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "min_price_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_price_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "avg_price_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "posted_rate_eur": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "duplicate_of": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^J"
+     },
+     "market_eligibility": {
+      "type": "string"
+     },
+     "quality_flags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "platform": {
+      "enum": [
+       "freelancer",
+       "upwork"
+      ]
+     },
+     "source_file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "posted_at": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "rate_imputed": {
+      "type": "boolean",
+      "description": "Upwork hourly posting without a scraped range: posted_rate_eur is the median ask of the workers sharing a skill (ADR-0037)"
+     },
+     "rate_source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "experience_level": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "project_type": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "workload": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "duration": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "category": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "subcategory": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "job_id",
+     "project_id",
+     "hirer_id",
+     "title",
+     "title_raw",
+     "description",
+     "tags_raw",
+     "required_skills",
+     "rate_type",
+     "currency",
+     "min_price",
+     "max_price",
+     "avg_price",
+     "min_price_eur",
+     "max_price_eur",
+     "avg_price_eur",
+     "posted_rate_eur",
+     "duplicate_of",
+     "market_eligibility",
+     "quality_flags",
+     "platform",
+     "source_file",
+     "url",
+     "posted_at",
+     "rate_imputed",
+     "rate_source",
+     "experience_level",
+     "project_type",
+     "workload",
+     "duration",
+     "category",
+     "subcategory"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

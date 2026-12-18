@@ -1,0 +1,317 @@
+{
+ "draws": [
+  "seed 7",
+  "seed 11",
+  "seed 13",
+  "seed 17",
+  "seed 19"
+ ],
+ "rows": [
+  {
+   "figure": "matched pairs",
+   "question": "A1",
+   "values": {
+    "seed 7": 81.0,
+    "seed 11": 80.0,
+    "seed 13": 75.0,
+    "seed 17": 73.0,
+    "seed 19": 82.0
+   },
+   "reference": 81.0,
+   "n": 5,
+   "mean": 78.2,
+   "min": 73.0,
+   "max": 82.0,
+   "format": "{:.0f}"
+  },
+  {
+   "figure": "contracted pairs",
+   "question": "A1",
+   "values": {
+    "seed 7": 76.0,
+    "seed 11": 74.0,
+    "seed 13": 74.0,
+    "seed 17": 70.0,
+    "seed 19": 79.0
+   },
+   "reference": 76.0,
+   "n": 5,
+   "mean": 74.6,
+   "min": 70.0,
+   "max": 79.0,
+   "format": "{:.0f}"
+  },
+  {
+   "figure": "blocking pairs, elicited lists",
+   "question": "A2",
+   "values": {
+    "seed 7": 0.0,
+    "seed 11": 0.0,
+    "seed 13": 0.0,
+    "seed 17": 0.0,
+    "seed 19": 0.0
+   },
+   "reference": 0.0,
+   "n": 5,
+   "mean": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "format": "{:.0f}"
+  },
+  {
+   "figure": "blocking pairs under the hidden truth",
+   "question": "A2",
+   "values": {
+    "seed 7": 10.0,
+    "seed 11": 8.0,
+    "seed 13": 13.0,
+    "seed 17": 8.0,
+    "seed 19": 12.0
+   },
+   "reference": 10.0,
+   "n": 5,
+   "mean": 10.2,
+   "min": 8.0,
+   "max": 13.0,
+   "format": "{:.0f}"
+  },
+  {
+   "figure": "partner agreement with the truth's matching",
+   "question": "A2",
+   "values": {
+    "seed 7": 0.9495,
+    "seed 11": 0.9631,
+    "seed 13": 0.9454,
+    "seed 17": 0.959,
+    "seed 19": 0.9467
+   },
+   "reference": 0.9495,
+   "n": 5,
+   "mean": 0.95274,
+   "min": 0.9454,
+   "max": 0.9631,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "Fisher price alone clears",
+   "question": "A2",
+   "values": {
+    "seed 7": 0.460526,
+    "seed 11": 0.432432,
+    "seed 13": 0.486486,
+    "seed 17": 0.542857,
+    "seed 19": 0.544304
+   },
+   "reference": 0.460526,
+   "n": 5,
+   "mean": 0.493321,
+   "min": 0.432432,
+   "max": 0.544304,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "joint surplus given up by KS",
+   "question": "A6",
+   "values": {
+    "seed 7": 0.037202,
+    "seed 11": 0.072368,
+    "seed 13": 0.087458,
+    "seed 17": 0.090829,
+    "seed 19": 0.051613
+   },
+   "reference": 0.037202,
+   "n": 5,
+   "mean": 0.067894,
+   "min": 0.037202,
+   "max": 0.090829,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "pairs where KS is the best option",
+   "question": "A6",
+   "values": {
+    "seed 7": 0.52,
+    "seed 11": 0.5945945945945946,
+    "seed 13": 0.5405405405405406,
+    "seed 17": 0.4,
+    "seed 19": 0.5822784810126582
+   },
+   "reference": 0.52,
+   "n": 5,
+   "mean": 0.5274827232295587,
+   "min": 0.4,
+   "max": 0.5945945945945946,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "GIG-OS share of the optimum",
+   "question": "A7",
+   "values": {
+    "seed 7": 0.885139,
+    "seed 11": 0.808882,
+    "seed 13": 0.729778,
+    "seed 17": 0.884003,
+    "seed 19": 0.837491
+   },
+   "reference": 0.885139,
+   "n": 5,
+   "mean": 0.8290586,
+   "min": 0.729778,
+   "max": 0.885139,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "price-only auction share of the optimum",
+   "question": "A8",
+   "values": {
+    "seed 7": 0.650501,
+    "seed 11": 0.727115,
+    "seed 13": 0.624539,
+    "seed 17": 0.708811,
+    "seed 19": 0.775363
+   },
+   "reference": 0.650501,
+   "n": 5,
+   "mean": 0.6972657999999999,
+   "min": 0.624539,
+   "max": 0.775363,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "fit-first auction share of the optimum",
+   "question": "A8",
+   "values": {
+    "seed 7": 0.647408,
+    "seed 11": 0.716973,
+    "seed 13": 0.617514,
+    "seed 17": 0.704154,
+    "seed 19": 0.768947
+   },
+   "reference": 0.647408,
+   "n": 5,
+   "mean": 0.6909992,
+   "min": 0.617514,
+   "max": 0.768947,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "best-fitting worker hired, GIG-OS",
+   "question": "A8",
+   "values": {
+    "seed 7": 0.934211,
+    "seed 11": 0.972973,
+    "seed 13": 0.945946,
+    "seed 17": 0.928571,
+    "seed 19": 0.962025
+   },
+   "reference": 0.934211,
+   "n": 5,
+   "mean": 0.9487452,
+   "min": 0.928571,
+   "max": 0.972973,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "worker's share of the money surplus, GIG-OS",
+   "question": "A9",
+   "values": {
+    "seed 7": 0.548485,
+    "seed 11": 0.529799,
+    "seed 13": 0.55079,
+    "seed 17": 0.58146,
+    "seed 19": 0.573127
+   },
+   "reference": 0.548485,
+   "n": 5,
+   "mean": 0.5567322,
+   "min": 0.529799,
+   "max": 0.58146,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "worker's share of the money surplus, auction",
+   "question": "A9",
+   "values": {
+    "seed 7": 0.675418,
+    "seed 11": 0.669707,
+    "seed 13": 0.606922,
+    "seed 17": 0.691847,
+    "seed 19": 0.700335
+   },
+   "reference": 0.675418,
+   "n": 5,
+   "mean": 0.6688458,
+   "min": 0.606922,
+   "max": 0.700335,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "utility gain, hirer (elicited importances)",
+   "question": "A9",
+   "values": {
+    "seed 7": 0.467413,
+    "seed 11": 0.443692,
+    "seed 13": 0.457558,
+    "seed 17": 0.42267,
+    "seed 19": 0.414768
+   },
+   "reference": 0.467413,
+   "n": 5,
+   "mean": 0.4412202,
+   "min": 0.414768,
+   "max": 0.467413,
+   "format": "{:.3f}"
+  },
+  {
+   "figure": "utility gain, worker (elicited importances)",
+   "question": "A9",
+   "values": {
+    "seed 7": 0.384463,
+    "seed 11": 0.355277,
+    "seed 13": 0.330489,
+    "seed 17": 0.350395,
+    "seed 19": 0.360143
+   },
+   "reference": 0.384463,
+   "n": 5,
+   "mean": 0.3561534,
+   "min": 0.330489,
+   "max": 0.384463,
+   "format": "{:.3f}"
+  },
+  {
+   "figure": "failed contracts (slashed or disputed)",
+   "question": "A12",
+   "values": {
+    "seed 7": 0.052632,
+    "seed 11": 0.175676,
+    "seed 13": 0.054054,
+    "seed 17": 0.057143,
+    "seed 19": 0.050633
+   },
+   "reference": 0.052632,
+   "n": 5,
+   "mean": 0.0780276,
+   "min": 0.050633,
+   "max": 0.175676,
+   "format": "{:.1%}"
+  },
+  {
+   "figure": "Gini of earnings among contracted workers",
+   "question": "A12",
+   "values": {
+    "seed 7": 0.434967,
+    "seed 11": 0.427148,
+    "seed 13": 0.420961,
+    "seed 17": 0.477807,
+    "seed 19": 0.473905
+   },
+   "reference": 0.434967,
+   "n": 5,
+   "mean": 0.4469576,
+   "min": 0.420961,
+   "max": 0.477807,
+   "format": "{:.2f}"
+  }
+ ]
+}
